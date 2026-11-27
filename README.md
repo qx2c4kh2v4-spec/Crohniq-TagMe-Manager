@@ -1,8 +1,9 @@
-# Crohniq TagMe Manager
+# TAGME Plus – Crohniq TagMe Manager
+
 
 **Der Tages-Manager als Schweizer Taschenmesser – für den Mac.**
 
-Crohniq MyDay verbindet Termine, Erinnerungen, Notizen, Aufgaben, Mails und Kontakte zu einem **TAGME** – per Drag & Drop, privat in deiner iCloud.
+TAGME Plus verbindet Termine, Erinnerungen, Notizen, Aufgaben, Mails und Kontakte zu einem **TAGME** – per Drag & Drop, privat in deiner iCloud.
 
 👉 **Webseite:** https://qx2c4kh2v4-spec.github.io/Crohniq-TagMe-Manager/
 

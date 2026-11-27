@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crohniq MyDay – TAGME verbindet deinen Tag</title>
-<meta name="description" content="Termine, Erinnerungen, Notizen, Aufgaben, Mails und Kontakte – verbunden zu einem TAGME. Privat in deiner iCloud. Für den Mac, ab macOS 13.7.">
+<title>TAGME Plus – Mehr als ein Kalender · von Crohniq</title>
+<meta name="description" content="TAGME Plus verbindet Termine, Erinnerungen, Notizen, Aufgaben, Mails, Kontakte und Orte zu einem TAGME – per Drag &amp; Drop, privat in deiner iCloud. Für den Mac, ab macOS 13.7. Aus Solothurn.">
+<meta property="og:title" content="TAGME Plus – Mehr als ein Kalender">
+<meta property="og:description" content="Planen · Erinnern · Events · Notizen · Teilen. Alles verbunden – einfach, flexibel und gemeinsam nutzbar.">
+<meta property="og:image" content="assets/banner.jpg">
 <link rel="icon" href="assets/icon.png">
 <style>
   :root {
@@ -38,6 +41,32 @@
   }
   a { color: inherit; }
   .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  /* Banner */
+  .banner { max-width: 1240px; margin: 28px auto 0; padding: 0 24px; }
+  .banner img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 40px 100px rgba(0,0,0,0.55); border: 1px solid var(--line); }
+  .intro { text-align: center; padding: 64px 24px 10px; }
+  .intro h1 { margin: 10px auto 16px; max-width: 900px; }
+  .intro .lead { margin: 0 auto; max-width: 760px; }
+  .intro .cta { justify-content: center; }
+  .pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+  .pills span { padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+
+  /* Einzigartig */
+  .usp { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .usp { grid-template-columns: 1fr; } }
+  .usp .card { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; padding: 26px; }
+  .usp .num { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; }
+  .usp h3 { font-size: 20px; }
+  .compare { margin-top: 34px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  .compare table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .compare th, .compare td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+  .compare th { background: rgba(255,255,255,0.05); font-weight: 700; }
+  .compare td:not(:first-child), .compare th:not(:first-child) { text-align: center; width: 22%; }
+  .yes { color: #4ad18f; font-weight: 700; }
+  .no { color: #7d8aa3; }
+  .swiss { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+  .swiss b { background: #e5262d; color: #fff; border-radius: 4px; padding: 0 6px; font-size: 13px; }
 
   /* Navigation */
   nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); background: rgba(7,20,43,0.6); border-bottom: 1px solid var(--line); }
@@ -151,7 +180,7 @@
 <nav>
   <div class="wrap">
     <img src="assets/icon.png" alt="">
-    <span class="brand">Crohniq MyDay</span>
+    <span class="brand">TAGME Plus</span>
     <div class="links">
       <a href="#funktionen">Funktionen</a>
       <a href="#tagme">TAGME</a>
@@ -162,11 +191,55 @@
   </div>
 </nav>
 
-<header class="wrap hero">
+<div class="banner">
+  <img src="assets/banner.jpg" alt="TAGME Plus – Planen, Erinnern, Events, Notizen, Teilen. Gemeinsam organisieren. Mehr als ein Kalender." onerror="this.parentElement.style.display='none'">
+</div>
+
+<section class="intro">
+  <span class="eyebrow">Für den Mac · ab macOS 13.7 · aus Solothurn</span>
+  <h1>Mehr als ein Kalender. <span class="grad">Alles verbunden.</span></h1>
+  <p class="lead">TAGME Plus ist der Tages-Manager als Schweizer Taschenmesser: Termine, Erinnerungen, Notizen, Aufgaben, Mails, Kontakte und Orte hängen zusammen – du ziehst sie einfach aufeinander. Was zusammengehört, findest du immer zusammen.</p>
+  <div class="pills">
+    <span>📅 Planen</span><span>🔔 Erinnern</span><span>★ Events</span><span>📝 Notizen</span><span>👥 Teilen</span><span>🔗 Verbinden</span>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="#preis">Jetzt holen – CHF 9.99</a>
+    <a class="btn ghost" href="#einzigartig">Was es einzigartig macht</a>
+  </div>
+</section>
+
+<section id="einzigartig">
+  <div class="wrap">
+    <h2>Was TAGME Plus einzigartig macht</h2>
+    <p class="sub">Andere Apps sammeln Termine hier, Notizen dort und Aufgaben noch woanders. TAGME Plus verbindet sie – und behält die Verbindung, auch wenn du sie teilst.</p>
+    <div class="usp">
+      <div class="card"><div class="num" style="background:rgba(160,112,224,.22)">🔗</div><div><h3>Alles mit allem verbinden</h3><p>Ziehe eine Notiz auf einen Termin, eine Erinnerung auf eine Aufgabe, einen Kontakt oder Ort auf ein Projekt. Jede Verbindung ist sofort sichtbar – mit Betreff, Datum und Uhrzeit.</p></div></div>
+      <div class="card"><div class="num" style="background:rgba(61,139,255,.22)">◆</div><div><h3>Der TAGME</h3><p>Ein Termin mit allem, was daran hängt, wird zum TAGME: eindeutige TAG-Nummer, Erinnerungen, Aufgabenliste, Notiz, Dateien, Kontakte, Standort. Wie ein Tagebucheintrag mit Aufgabe.</p></div></div>
+      <div class="card"><div class="num" style="background:rgba(31,157,106,.22)">⇄</div><div><h3>Teilen, das zurückkommt</h3><p>Verschicke einen TAGME per Mail. Jedes Element trägt eine Prüfsumme. Kommt er geändert zurück, zeigt TAGME Plus genau, was neu, geändert oder beidseitig bearbeitet ist – du entscheidest.</p></div></div>
+      <div class="card"><div class="num" style="background:rgba(211,160,23,.22)">📝</div><div><h3>Erinnerungen mitten im Text</h3><p>Ziehe Erinnerungen, Aufgaben oder Kontakte an jede Stelle einer Notiz. Mit Briefpapier-Vorlagen, Bildern, Teilnehmer- und Kalender-Bausteinen wird daraus ein Meeting-Protokoll oder eine Einladung.</p></div></div>
+      <div class="card"><div class="num" style="background:rgba(60,157,184,.22)">✉️</div><div><h3>Mail, WhatsApp, Kontakte, Orte</h3><p>Mail aus Apple Mail hineinziehen, WhatsApp-Verlauf einfügen, Kontakt aus der Kontakte-App, Ort aus Apple Karten – alles wird Teil deines TAGME.</p></div></div>
+      <div class="card"><div class="num" style="background:rgba(212,83,126,.22)">🔒</div><div><h3>Apple-nativ und privat</h3><p>Deine Daten bleiben in deiner iCloud. Der Apple Kalender wird nie ungefragt verändert, Einladungen anderer sind geschützt. Optional entsperrt deine Apple Watch die App.</p></div></div>
+    </div>
+    <div class="compare">
+      <table>
+        <tr><th></th><th>TAGME Plus</th><th>Kalender-App</th><th>Notiz-App</th></tr>
+        <tr><td>Termine, Aufgaben, Notizen in einer Ansicht</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td></tr>
+        <tr><td>Elemente per Drag &amp; Drop verbinden</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td></tr>
+        <tr><td>Erinnerungen frei im Text platzieren</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td></tr>
+        <tr><td>Teilen mit TAG-Nummer und Prüfsumme</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td></tr>
+        <tr><td>Mails, WhatsApp, Kontakte, Orte zuordnen</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td></tr>
+        <tr><td>Privat in deiner iCloud</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+<div class="wrap"><h2>So sieht dein Tag aus</h2></div>
+<header class="wrap hero" style="padding-top:20px">
   <div>
-    <span class="eyebrow">Neu für den Mac · ab macOS 13.7</span>
-    <h1>Alles, was zusammen&shy;gehört, <span class="grad">bleibt zusammen.</span></h1>
-    <p class="lead">Crohniq MyDay verbindet Termine, Erinnerungen, Notizen, Aufgaben, Mails und Kontakte zu einem <strong>TAGME</strong> – per Drag &amp; Drop, sichtbar auf einen Blick, privat in deiner iCloud.</p>
+    <h2 style="font-size:clamp(30px,4vw,44px)">Alles, was zusammen&shy;gehört, <span class="grad">bleibt zusammen.</span></h2>
+    <p class="lead">TAGME Plus verbindet Termine, Erinnerungen, Notizen, Aufgaben, Mails und Kontakte zu einem <strong>TAGME</strong> – per Drag &amp; Drop, sichtbar auf einen Blick, privat in deiner iCloud.</p>
     <div class="cta">
       <!-- TODO: Link zum Mac App Store oder zur Kaufseite eintragen -->
       <a class="btn primary" href="#preis">Jetzt holen</a>
@@ -179,7 +252,7 @@
     </div>
   </div>
   <div>
-    <img class="hero-icon" src="assets/icon.png" alt="App-Icon Crohniq MyDay">
+    <img class="hero-icon" src="assets/icon.png" alt="App-Icon TAGME Plus">
     <div class="mock" aria-hidden="true">
       <div class="bar">
         <span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
@@ -209,6 +282,7 @@
     </div>
   </div>
 </header>
+</section>
 
 <section id="funktionen">
   <div class="wrap">
@@ -279,7 +353,7 @@
     <!-- TODO: Kauf-Link (Mac App Store oder Shop) bei „Jetzt kaufen“ eintragen -->
     <div class="pricing" style="grid-template-columns: 1fr; max-width: 460px;">
       <div class="price best">
-        <h3>Crohniq MyDay</h3>
+        <h3>TAGME Plus</h3>
         <div class="amount">CHF 9.99 <small style="font-size:16px;color:var(--muted)">einmalig</small></div>
         <ul>
           <li>Alle Funktionen auf dem Mac</li>
@@ -306,8 +380,8 @@
 <footer>
   <div class="wrap">
     <img src="assets/icon.png" alt="">
-    <span>© 2026 Crohniq · Crohniq MyDay</span>
-    <span style="margin-left:auto">Gemacht für den Mac</span>
+    <span>© 2026 Crohniq · TAGME Plus</span>
+    <span class="swiss" style="margin-left:auto"><b>+</b> Gemacht in Solothurn für den Mac</span>
   </div>
 </footer>
 
