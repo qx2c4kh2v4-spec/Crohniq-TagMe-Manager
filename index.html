@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crohniq MyDay – TAGME verbindet deinen Tag</title>
+<meta name="description" content="Termine, Erinnerungen, Notizen, Aufgaben, Mails und Kontakte – verbunden zu einem TAGME. Privat in deiner iCloud. Für den Mac, ab macOS 13.7.">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root {
+    --bg: #07142b;
+    --bg2: #0b1f42;
+    --card: rgba(255,255,255,0.06);
+    --card-strong: rgba(255,255,255,0.10);
+    --line: rgba(255,255,255,0.12);
+    --text: #eef3fb;
+    --muted: #a9b7cf;
+    --blue: #3d8bff;
+    --blue2: #1c5fd1;
+    --orange: #f08a24;
+    --violet: #a070e0;
+    --green: #1f9d6a;
+    --gold: #d3a017;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 600px at 80% -10%, rgba(61,139,255,0.28), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(160,112,224,0.18), transparent 60%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 40%, #050d1c);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  /* Navigation */
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); background: rgba(7,20,43,0.6); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 14px; height: 64px; }
+  nav img { width: 34px; height: 34px; }
+  nav .brand { font-weight: 700; letter-spacing: .2px; }
+  nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 15px; color: var(--muted); }
+  nav .links a { text-decoration: none; }
+  nav .links a:hover { color: var(--text); }
+  @media (max-width: 760px) { nav .links { display: none; } }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px; font-weight: 600; text-decoration: none; font-size: 16px; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: linear-gradient(180deg, var(--blue), var(--blue2)); box-shadow: 0 10px 30px rgba(61,139,255,0.35); }
+  .btn.ghost { border: 1px solid var(--line); background: var(--card); }
+
+  /* Hero */
+  .hero { padding: 84px 24px 40px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 960px) { .hero { grid-template-columns: 1fr; padding-top: 56px; } }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: #9cc3ff; background: rgba(61,139,255,0.14); border: 1px solid rgba(61,139,255,0.35); padding: 6px 12px; border-radius: 999px; }
+  h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.04; margin: 18px 0 18px; letter-spacing: -1.2px; }
+  h1 .grad { background: linear-gradient(90deg, #8fc0ff, #c9a7ff 60%, #ffb36b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 560px; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+  .meta { margin-top: 18px; color: var(--muted); font-size: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+  .meta span::before { content: "✓ "; color: var(--green); font-weight: 700; }
+  .hero-icon { display: block; width: 170px; height: 170px; filter: drop-shadow(0 30px 60px rgba(0,0,0,0.5)); margin: 0 24px -54px auto; position: relative; z-index: 2; }
+
+  /* Mockup */
+  .mock { background: rgba(18,24,38,0.92); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 40px 90px rgba(0,0,0,0.55); overflow: hidden; }
+  .mock .bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .mock .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .mock .bar .title { margin-left: 12px; font-size: 12px; color: var(--muted); }
+  .mock .body { display: grid; grid-template-columns: 1fr 1fr 0.9fr; gap: 10px; padding: 14px; }
+  .col { background: rgba(255,255,255,0.04); border-radius: 12px; padding: 10px; }
+  .col h4 { margin: 0 0 8px; font-size: 13px; display: flex; align-items: baseline; gap: 6px; }
+  .col h4 b { font-size: 22px; }
+  .col h4 .today { margin-left: auto; font-size: 10px; background: var(--blue); padding: 2px 7px; border-radius: 999px; }
+  .item { border-left: 3px solid var(--blue); background: rgba(61,139,255,0.10); border-radius: 8px; padding: 7px 8px; margin-bottom: 7px; font-size: 12px; }
+  .item small { display: block; color: var(--muted); font-size: 10.5px; }
+  .item .att { display: flex; gap: 6px; margin-top: 5px; font-size: 10.5px; color: var(--muted); }
+  .item.task { border-color: var(--orange); background: rgba(240,138,36,0.10); }
+  .item.rem { border-color: var(--gold); background: rgba(211,160,23,0.10); }
+  .item.note { border-color: var(--green); background: rgba(31,157,106,0.10); }
+  .item.tag { border-color: var(--violet); background: rgba(160,112,224,0.12); }
+  .chip { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 999px; background: #6264a7; margin-top: 5px; }
+  .pin { font-size: 11px; color: #ff8fb1; }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -.6px; margin: 0 0 14px; }
+  .sub { color: var(--muted); font-size: 18px; max-width: 720px; margin: 0 0 40px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; transition: background .2s ease, transform .2s ease; }
+  .card:hover { background: var(--card-strong); transform: translateY(-2px); }
+  .card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  /* TAGME explainer */
+  .tagme { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 960px) { .tagme { grid-template-columns: 1fr; } }
+  .doc { background: #fbf8f3; color: #1c1917; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.5); }
+  .doc .head { background: linear-gradient(90deg, #2f6fed, #1c5fd1); color: #fff; padding: 16px 22px; display: flex; gap: 16px; align-items: center; }
+  .doc .date { background: #fff; color: #1c1917; border-radius: 10px; width: 64px; text-align: center; overflow: hidden; }
+  .doc .date .wd { background: #d4537e; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 0; }
+  .doc .date .d { font-size: 26px; font-weight: 700; line-height: 1.2; }
+  .doc .head .t { font-size: 20px; font-weight: 700; }
+  .doc .head .tag { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 999px; display: inline-block; margin-top: 4px; }
+  .doc .content { padding: 20px 22px 24px; font-size: 15.5px; }
+  .doc .tok { display: inline-block; padding: 1px 8px; border-radius: 6px; font-weight: 600; font-size: 13.5px; }
+  .tok.r { background: #f6e8c4; color: #8a6400; }
+  .tok.t { background: #fbe0cc; color: #a24a0b; }
+  .tok.c { background: #f4d9e7; color: #9c3c6a; }
+  .tok.f { background: #e1e6ef; color: #45536b; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  .steps li { display: flex; gap: 16px; align-items: flex-start; }
+  .steps .n { flex: 0 0 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: linear-gradient(180deg, var(--blue), var(--blue2)); }
+  .steps h3 { margin: 4px 0 4px; font-size: 18px; }
+  .steps p { margin: 0; color: var(--muted); }
+
+  /* Privacy */
+  .privacy { background: linear-gradient(135deg, rgba(31,157,106,0.16), rgba(61,139,255,0.10)); border: 1px solid var(--line); border-radius: 28px; padding: 40px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
+  @media (max-width: 760px) { .privacy { grid-template-columns: 1fr; } }
+  .privacy .shield { font-size: 64px; }
+  .privacy ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
+
+  /* Pricing */
+  .pricing { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 860px; }
+  @media (max-width: 760px) { .pricing { grid-template-columns: 1fr; } }
+  .price { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+  .price.best { border-color: rgba(61,139,255,0.6); box-shadow: 0 20px 50px rgba(61,139,255,0.18); }
+  .price .amount { font-size: 40px; font-weight: 700; margin: 10px 0; }
+  .price ul { padding-left: 18px; color: var(--muted); }
+
+  /* FAQ */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+  details p { color: var(--muted); margin: 12px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 34px 0 50px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  footer img { width: 28px; height: 28px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <img src="assets/icon.png" alt="">
+    <span class="brand">Crohniq MyDay</span>
+    <div class="links">
+      <a href="#funktionen">Funktionen</a>
+      <a href="#tagme">TAGME</a>
+      <a href="#privat">Privatsphäre</a>
+      <a href="#preis">Preis</a>
+      <a href="#faq">Fragen</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <span class="eyebrow">Neu für den Mac · ab macOS 13.7</span>
+    <h1>Alles, was zusammen&shy;gehört, <span class="grad">bleibt zusammen.</span></h1>
+    <p class="lead">Crohniq MyDay verbindet Termine, Erinnerungen, Notizen, Aufgaben, Mails und Kontakte zu einem <strong>TAGME</strong> – per Drag &amp; Drop, sichtbar auf einen Blick, privat in deiner iCloud.</p>
+    <div class="cta">
+      <!-- TODO: Link zum Mac App Store oder zur Kaufseite eintragen -->
+      <a class="btn primary" href="#preis">Jetzt holen</a>
+      <a class="btn ghost" href="#tagme">So funktioniert TAGME</a>
+    </div>
+    <div class="meta">
+      <span>Liquid Glass ab macOS 26</span>
+      <span>Apple Kalender &amp; Erinnerungen</span>
+      <span>Apple Watch entsperrt</span>
+    </div>
+  </div>
+  <div>
+    <img class="hero-icon" src="assets/icon.png" alt="App-Icon Crohniq MyDay">
+    <div class="mock" aria-hidden="true">
+      <div class="bar">
+        <span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
+        <span class="title">Guten Morgen, Anna · Heute</span>
+      </div>
+      <div class="body">
+        <div class="col">
+          <h4><b>12</b> Montag <span class="today">Heute</span></h4>
+          <div class="item">09:00 · Team-Meeting <small>Raum 3</small><span class="chip">Teams beitreten</span>
+            <div class="att">🔔 08:45 · ☑︎ Agenda · 📝 Notiz</div></div>
+          <div class="item task">Angebot fertigstellen <small>Fällig 16:00</small></div>
+          <div class="item rem">Tickets buchen <small>🔔 12:30</small></div>
+        </div>
+        <div class="col">
+          <h4><b>13</b> Dienstag</h4>
+          <div class="item tag">◆ Projekt Sommerfest <small>TAG-2026-7F3K9</small>
+            <div class="att">👤 3 · 📎 2 · ☑︎ 5</div></div>
+          <div class="item">★ Event · Konzert <small>20:00</small></div>
+        </div>
+        <div class="col">
+          <h4>📌 Angepinnt</h4>
+          <div class="item note">Ideen Sommerfest <small>Notiz</small></div>
+          <div class="item" style="border-color:#c0699b;background:rgba(192,105,155,.12)">Lisa Meier <small>Kontakt</small></div>
+          <div class="item rem">Rückruf Bank <small>🔔 Mo 10:00</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="funktionen">
+  <div class="wrap">
+    <h2>Dein Tag, endlich verbunden</h2>
+    <p class="sub">Kein Springen mehr zwischen Kalender, Erinnerungen, Notizen und Mail. Alles liegt in einer Ansicht – und alles lässt sich mit allem verbinden.</p>
+    <div class="grid">
+      <div class="card"><div class="ic" style="background:rgba(61,139,255,.18)">📅</div><h3>Heute – 3, 5 oder 7 Tage</h3><p>Monatsübersicht oben, Tagesspalten als Listen darunter. Termine, Aufgaben, Erinnerungen und TAGMEs auf einen Blick.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(160,112,224,.2)">🔗</div><h3>Drag &amp; Drop verbindet</h3><p>Ziehe eine Notiz auf einen Termin, eine Erinnerung auf eine Aufgabe, einen Kontakt auf ein Projekt. Fertig verbunden.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(211,160,23,.2)">🔔</div><h3>Erinnerungen am Termin</h3><p>Hänge eine oder mehrere Erinnerungen an jeden Termin – mit sanften, wählbaren Tönen, getrennt für Erinnerungen und Kalender.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(31,157,106,.2)">📝</div><h3>Notizen mit Briefpapier</h3><p>Vorlagen für Meetings, Einladungen und Tagebuch. Farben, Logo, Kopfbild – und Erinnerungen frei im Text platziert. Als PDF sichern.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(60,157,184,.2)">✉️</div><h3>Mails &amp; WhatsApp zuordnen</h3><p>Mail aus Apple Mail hineinziehen, WhatsApp-Verlauf einfügen – Absender und Datum werden erkannt und mit dem TAGME verbunden.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(98,100,167,.25)">🎥</div><h3>Teams, Zoom, Meet</h3><p>Besprechungslinks werden erkannt und als „Beitreten“-Knopf gezeigt. Einladungen verschicken mit Kalender-Datei zum Zu- und Absagen.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(212,83,126,.2)">📌</div><h3>Pinnwand</h3><p>Pinne Notizen, Erinnerungen oder Kontakte an – sie warten rechts unter „Heute“, bis du sie verbunden hast.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(240,138,36,.2)">🕸️</div><h3>Verbindungen als Netz</h3><p>Sieh, wie deine TAGMEs zusammenhängen. Knoten aufeinander ziehen verbindet, ein Klick zeigt alles Zugeordnete.</p></div>
+      <div class="card"><div class="ic" style="background:rgba(255,255,255,.12)">🎨</div><h3>Deine Farben</h3><p>Seitenleiste und Ansichten getrennt einfärben, Kontrast weich oder kräftig. Liquid Glass ab macOS 26, sauber ab macOS 13.7.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tagme">
+  <div class="wrap tagme">
+    <div>
+      <h2>Was ist ein TAGME?</h2>
+      <p class="sub">Ein TAGME ist ein Element mit allem, was daran hängt – wie ein Tagebucheintrag mit Aufgabe. Er bekommt eine eindeutige TAG-Nummer und lässt sich verschicken.</p>
+      <ol class="steps">
+        <li><span class="n">1</span><div><h3>Anhängen</h3><p>Unter jedem Termin: Erinnerung, Aufgabenliste, Notiz, Datei oder Kontakt – ein Klick.</p></div></li>
+        <li><span class="n">2</span><div><h3>Platzieren</h3><p>Ziehe Elemente an jede Stelle im Text. Die Position bleibt gespeichert.</p></div></li>
+        <li><span class="n">3</span><div><h3>Teilen</h3><p>Per Mail mit .tagme-Datei, Import-Links und Kalender-Datei. Kommt er geändert zurück, siehst du jede Änderung per Prüfsumme – und entscheidest selbst.</p></div></li>
+      </ol>
+    </div>
+    <div class="doc" aria-hidden="true">
+      <div class="head">
+        <div class="date"><div class="wd">DI</div><div class="d">13</div></div>
+        <div><div class="t">Projekt Sommerfest</div><span class="tag">TAG-2026-7F3K9</span></div>
+      </div>
+      <div class="content">
+        <p>Location bis Freitag fixieren <span class="tok r">🔔 Fr 10:00 · Location anrufen</span></p>
+        <p>Ansprechpartnerin: <span class="tok c">👤 Lisa Meier</span></p>
+        <p>Noch offen:<br><span class="tok t">☐ Band anfragen</span> <span class="tok t">☑︎ Budget freigeben</span></p>
+        <p>Angebot liegt bei <span class="tok f">📎 Angebot-Catering.pdf</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privat">
+  <div class="wrap">
+    <div class="privacy">
+      <div class="shield">🔒</div>
+      <div>
+        <h2>Privat. Wirklich.</h2>
+        <p class="sub" style="margin-bottom:0">Deine Daten liegen in deiner privaten iCloud – nicht auf unseren Servern.</p>
+        <ul>
+          <li>Verbindungen und TAGMEs sind nur in dieser App sichtbar.</li>
+          <li>Apple Kalender wird nie ungefragt verändert – Einladungen von anderen lassen sich nicht löschen.</li>
+          <li>Apple Notizen werden nur gelesen.</li>
+          <li>Optionale App-Sperre mit Touch ID, Passwort oder Apple Watch.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preis">
+  <div class="wrap">
+    <h2>Preis</h2>
+    <p class="sub">Einmal kaufen, für immer nutzen. Kein Abo.</p>
+    <!-- TODO: Kauf-Link (Mac App Store oder Shop) bei „Jetzt kaufen“ eintragen -->
+    <div class="pricing" style="grid-template-columns: 1fr; max-width: 460px;">
+      <div class="price best">
+        <h3>Crohniq MyDay</h3>
+        <div class="amount">CHF 9.99 <small style="font-size:16px;color:var(--muted)">einmalig</small></div>
+        <ul>
+          <li>Alle Funktionen auf dem Mac</li>
+          <li>TAGME, Pinnwand, Vorlagen, Netz der Verbindungen</li>
+          <li>Sync über deine private iCloud</li>
+          <li>Updates für Version 1</li>
+        </ul>
+        <a class="btn primary" href="#">Jetzt kaufen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Fragen</h2>
+    <details><summary>Welche macOS-Version brauche ich?</summary><p>macOS 13.7 oder neuer. Ab macOS 26 erscheint die App im Liquid-Glass-Design.</p></details>
+    <details><summary>Kommt eine iPhone-Version?</summary><p>Ja, sie ist geplant. Deine TAGMEs und Verbindungen werden dann über deine iCloud abgeglichen.</p></details>
+    <details><summary>Werden meine Apple-Termine verändert?</summary><p>Nein. Hängst du etwas an einen Apple-Termin, entsteht eine Verknüpfung in der App – der Termin im Apple Kalender bleibt, wie er ist.</p></details>
+    <details><summary>Kann jemand ohne die App meinen TAGME öffnen?</summary><p>Ja. Die Mail enthält lesbaren Text, eine Kalender-Datei für Termine und Visitenkarten für Kontakte. Mit der App wird alles inklusive Verbindungen übernommen.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/icon.png" alt="">
+    <span>© 2026 Crohniq · Crohniq MyDay</span>
+    <span style="margin-left:auto">Gemacht für den Mac</span>
+  </div>
+</footer>
+
+</body>
+</html>
