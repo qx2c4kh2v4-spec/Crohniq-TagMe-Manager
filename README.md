@@ -29,4 +29,6 @@ TAGME Plus verbindet Termine, Erinnerungen, Notizen, Aufgaben, Mails und Kontakt
   <img src="assets/screens/ablage.png" alt="Ablage mit Mails, Aufgaben ohne Datum und Notizen" width="258">
 </p>
 
-Dieses Repository enthält die Webseite. Preis: CHF 9.99 einmalig – erscheint bald im App Store.
+Dieses Repository enthält die Webseite.
+
+**Preis:** Basis 3,99 € · Premium 9,99 € – einmalig, kein Abo. Kaufen auf der [Webseite](https://qx2c4kh2v4-spec.github.io/Crohniq-TagMe-Manager/#preis) (Zahlung über Paddle).

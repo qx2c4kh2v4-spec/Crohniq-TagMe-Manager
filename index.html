@@ -215,7 +215,7 @@
     <span>📅 Planen</span><span>🔔 Erinnern</span><span>★ Events</span><span>📝 Notizen</span><span>👥 Teilen</span><span>🔗 Verbinden</span>
   </div>
   <div class="cta">
-    <a class="btn primary" href="#preis">Jetzt holen – CHF 9.99</a>
+    <a class="btn primary" href="#preis">Jetzt kaufen – ab 3,99 €</a>
     <a class="btn ghost" href="#einzigartig">Was es einzigartig macht</a>
   </div>
 </section>
@@ -364,20 +364,33 @@
   <div class="wrap">
     <h2>Preis</h2>
     <p class="sub">Einmal kaufen, für immer nutzen. Kein Abo.</p>
-    <!-- Kauf-Link: sobald die App im App Store ist, href unten ersetzen und Text auf „Jetzt kaufen“ ändern -->
-    <div class="pricing" style="grid-template-columns: 1fr; max-width: 460px;">
-      <div class="price best">
-        <h3>TAGME Plus</h3>
-        <div class="amount">CHF 9.99 <small style="font-size:16px;color:var(--muted)">einmalig</small></div>
+    <div id="danke" class="price best" style="display:none;max-width:860px;margin-bottom:18px"><strong>Danke für deinen Kauf!</strong> Die Zahlungsbestätigung kommt von Paddle per E-Mail. Den Download und deinen Lizenzcode senden wir dir separat an dieselbe Adresse.</div>
+    <div class="pricing">
+      <div class="price">
+        <h3>Basis</h3>
+        <div class="amount">3,99 € <small style="font-size:16px;color:var(--muted)">einmalig</small></div>
         <ul>
-          <li>Alle Funktionen auf Mac, iPhone und iPad</li>
-          <li>TAGME, Pinnwand, Vorlagen, Netz der Verbindungen</li>
-          <li>Abgleich aller Geräte über deine private iCloud</li>
-          <li>Updates für Version 1</li>
+          <li>Heute-Ansicht mit 3, 5 oder 7 Tagen</li>
+          <li>Kalender, Aufgaben, Erinnerungen, Notizen</li>
+          <li>Elemente per Drag &amp; Drop verbinden</li>
+          <li>Privat in deiner iCloud</li>
         </ul>
-        <a class="btn primary" href="#faq" id="kaufen">Bald im App Store</a>
+        <a class="btn ghost" href="#preis" data-paddle-price="pri_01m97v9dwr1f55r8q4n5p5etx5">Basis kaufen</a>
+      </div>
+      <div class="price best">
+        <h3>Premium <small style="font-size:13px;color:#9cc3ff">Empfohlen</small></h3>
+        <div class="amount">9,99 € <small style="font-size:16px;color:var(--muted)">einmalig</small></div>
+        <ul>
+          <li>Alles aus Basis</li>
+          <li>TAGMEs teilen mit TAG-Nummer und Prüfsumme</li>
+          <li>Mails und WhatsApp zuordnen</li>
+          <li>Briefpapier-Vorlagen und Verbindungs-Netz</li>
+          <li>App-Sperre mit Touch ID oder Apple Watch</li>
+        </ul>
+        <a class="btn primary" href="#preis" data-paddle-price="pri_01m95rdyyymbdjf8yqmp3c2qm7" id="kaufen">Premium kaufen</a>
       </div>
     </div>
+    <p class="sub" style="font-size:15px;margin-top:22px">Bestellung und Zahlung über Paddle.com (Merchant of Record). Es gelten die <a href="https://crohniq.ch/agb.php">AGB</a> – mit <a href="https://crohniq.ch/agb.php#rueckerstattung">14 Tagen Geld-zurück-Garantie</a>.</p>
   </div>
 </section>
 
@@ -386,7 +399,7 @@
     <h2>Fragen</h2>
     <details><summary>Welche Systemversion brauche ich?</summary><p>Auf dem Mac macOS 13.7 oder neuer, auf iPhone und iPad iOS bzw. iPadOS 16 oder neuer. Ab macOS 26 erscheint die App im Liquid-Glass-Design.</p></details>
     <details><summary>Gibt es TAGME Plus auch für iPhone und iPad?</summary><p>Ja. Die App läuft auf Mac, iPhone und iPad mit denselben Funktionen. Auf dem iPad sieht sie aus wie auf dem Mac, auf dem iPhone ist sie für eine Hand gemacht. Deine TAGMEs und Verbindungen werden über deine private iCloud abgeglichen – ein Termin, den du am Mac und auf dem iPhone verknüpfst, bleibt derselbe TAGME.</p></details>
-    <details><summary>Wann kann ich die App kaufen?</summary><p>TAGME Plus erscheint bald im App Store, für CHF 9.99 einmalig – ein Kauf für Mac, iPhone und iPad.</p></details>
+    <details><summary>Wie kaufe ich die App?</summary><p>Wähle oben Basis (3,99 €) oder Premium (9,99 €) – einmalig, kein Abo. Bezahlt wird sicher über Paddle. Danach bekommst du den Download und deinen Lizenzcode per E-Mail.</p></details>
     <details><summary>Werden meine Apple-Termine verändert?</summary><p>Nein. Hängst du etwas an einen Apple-Termin, entsteht eine Verknüpfung in der App – der Termin im Apple Kalender bleibt, wie er ist.</p></details>
     <details><summary>Kann jemand ohne die App meinen TAGME öffnen?</summary><p>Ja. Die Mail enthält lesbaren Text, eine Kalender-Datei für Termine und Visitenkarten für Kontakte. Mit der App wird alles inklusive Verbindungen übernommen.</p></details>
   </div>
@@ -400,5 +413,26 @@
   </div>
 </footer>
 
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+(function () {
+  var page = location.origin + location.pathname;
+  if (new URLSearchParams(location.search).get('kauf') === 'danke') {
+    var d = document.getElementById('danke'); d.style.display = 'block';
+    document.getElementById('preis').scrollIntoView();
+  }
+  if (!window.Paddle) { return; }
+  Paddle.Initialize({ token: 'live_196cfe7338d6961c006cc455cf8' });
+  document.querySelectorAll('[data-paddle-price]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      Paddle.Checkout.open({
+        items: [{ priceId: b.getAttribute('data-paddle-price'), quantity: 1 }],
+        settings: { displayMode: 'overlay', theme: 'dark', locale: 'de', successUrl: page + '?kauf=danke#preis' }
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
