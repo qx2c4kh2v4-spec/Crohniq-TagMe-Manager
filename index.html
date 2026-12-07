@@ -170,6 +170,17 @@
   summary { cursor: pointer; font-weight: 600; font-size: 17px; }
   details p { color: var(--muted); margin: 12px 0 0; }
 
+  /* Screenshots */
+  .shot { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 40px 90px rgba(0,0,0,0.55); background: #1d1d1f; }
+  .shots { display: grid; gap: 28px; }
+  .shots figure { margin: 0; }
+  .shots figcaption { color: var(--muted); font-size: 15px; margin-top: 12px; }
+  .shots figcaption b { color: var(--text); }
+  .shots .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .shots .pair .shot { max-width: 340px; margin: 0 auto; }
+  .shots .pair figcaption { text-align: center; }
+  @media (max-width: 760px) { .shots .pair { grid-template-columns: 1fr; } }
+
   footer { border-top: 1px solid var(--line); padding: 34px 0 50px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
   footer img { width: 28px; height: 28px; }
@@ -184,6 +195,7 @@
     <div class="links">
       <a href="#funktionen">Funktionen</a>
       <a href="#tagme">TAGME</a>
+      <a href="#bilder">Bilder</a>
       <a href="#privat">Privatsphäre</a>
       <a href="#preis">Preis</a>
       <a href="#faq">Fragen</a>
@@ -254,33 +266,7 @@
   </div>
   <div>
     <img class="hero-icon" src="assets/icon.png" alt="App-Icon TAGME Plus">
-    <div class="mock" aria-hidden="true">
-      <div class="bar">
-        <span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
-        <span class="title">Guten Morgen, Anna · Heute</span>
-      </div>
-      <div class="body">
-        <div class="col">
-          <h4><b>12</b> Montag <span class="today">Heute</span></h4>
-          <div class="item">09:00 · Team-Meeting <small>Raum 3</small><span class="chip">Teams beitreten</span>
-            <div class="att">🔔 08:45 · ☑︎ Agenda · 📝 Notiz</div></div>
-          <div class="item task">Angebot fertigstellen <small>Fällig 16:00</small></div>
-          <div class="item rem">Tickets buchen <small>🔔 12:30</small></div>
-        </div>
-        <div class="col">
-          <h4><b>13</b> Dienstag</h4>
-          <div class="item tag">◆ Projekt Sommerfest <small>TAG-2026-7F3K9</small>
-            <div class="att">👤 3 · 📎 2 · ☑︎ 5</div></div>
-          <div class="item">★ Event · Konzert <small>20:00</small></div>
-        </div>
-        <div class="col">
-          <h4>📌 Angepinnt</h4>
-          <div class="item note">Ideen Sommerfest <small>Notiz</small></div>
-          <div class="item" style="border-color:#c0699b;background:rgba(192,105,155,.12)">Lisa Meier <small>Kontakt</small></div>
-          <div class="item rem">Rückruf Bank <small>🔔 Mo 10:00</small></div>
-        </div>
-      </div>
-    </div>
+    <img class="shot" src="assets/screens/heute.png" alt="TAGME Plus – Ansicht Heute mit Monatsübersicht, Tagesspalten und Ablage" loading="lazy">
   </div>
 </header>
 </section>
@@ -324,6 +310,33 @@
         <p>Ansprechpartnerin: <span class="tok c">👤 Lisa Meier</span></p>
         <p>Noch offen:<br><span class="tok t">☐ Band anfragen</span> <span class="tok t">☑︎ Budget freigeben</span></p>
         <p>Angebot liegt bei <span class="tok f">📎 Angebot-Catering.pdf</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bilder">
+  <div class="wrap">
+    <h2>So sieht TAGME Plus aus</h2>
+    <p class="sub">Echte Bilder aus der App – auf dem Mac, im dunklen Design.</p>
+    <div class="shots">
+      <figure>
+        <img class="shot" src="assets/screens/neu-kacheln.png" alt="Übersicht mit Zählern und Kacheln für neue Elemente" loading="lazy">
+        <figcaption><b>Neu per Drag &amp; Drop.</b> Erinnerung, Aufgabe, Notiz, Gewohnheit, Serien-Aufgabe, Termin, TAGME oder Standort einfach auf einen Termin, einen Tag oder eine Uhrzeit ziehen.</figcaption>
+      </figure>
+      <figure>
+        <img class="shot" src="assets/screens/tagme-liste.png" alt="TAGME-Liste mit Filtern und verbundenen Elementen" loading="lazy">
+        <figcaption><b>Alle TAGMEs an einem Ort.</b> Suchen, nach Ursprung und Inhalt filtern – jeder TAGME zeigt seine Notizen und Aufgaben als farbige Marken, mit TAG-Nummer.</figcaption>
+      </figure>
+      <div class="pair">
+        <figure>
+          <img class="shot" src="assets/screens/tagme-karte.png" alt="Termin-Karte mit verbundener Notiz, Aufgabenliste und Kontakt" loading="lazy">
+          <figcaption><b>Ein Termin, alles dran.</b> Notiz, Aufgabenliste und Kontakt direkt auf der Karte – abhaken, ohne die Ansicht zu wechseln.</figcaption>
+        </figure>
+        <figure>
+          <img class="shot" src="assets/screens/ablage.png" alt="Ablage mit Mails, Aufgaben ohne Datum, offenen TAGMEs und Notizen" loading="lazy">
+          <figcaption><b>Die Ablage rechts.</b> Mails und WhatsApp hineinziehen, Aufgaben ohne Datum, offene TAGMEs und Notizen – jeweils mit ihrem Termin verbunden.</figcaption>
+        </figure>
       </div>
     </div>
   </div>
